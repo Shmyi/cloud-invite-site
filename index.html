@@ -188,26 +188,32 @@ p.subtitle {
   font-size: 10px;
   margin-top: 3px;
 }
-
-/* 日班 */
+/* 日班上班 */
 .day.day-shift {
   background: #DCEBFA;
   color: #245FA8;
   border-color: #C5DCF5;
 }
 
-/* 夜班 */
+/* 夜班上班 */
 .day.night-shift {
   background: #EADFFA;
   color: #7043A6;
   border-color: #D9C8F0;
 }
 
-/* 常日班 */
+/* 常日班上班 */
 .day.regular-shift {
   background: #FCEBCF;
   color: #936018;
   border-color: #F2DDB5;
+}
+
+/* 所有班別的休假日 */
+.day.day-off {
+  background: #DDF2E5;
+  color: #287548;
+  border-color: #C5E6D1;
 }
 
 /* 可約日期 */
@@ -784,6 +790,9 @@ function renderCalendar() {
       cell.classList.add('night-shift');
     } else if (s.type === 'regular') {
       cell.classList.add('regular-shift');
+    }
+    if (!s.work && s.type !== 'before') {
+      cell.classList.add('day-off');
     }
 
     if (isSelectable(d)) {
