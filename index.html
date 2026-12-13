@@ -451,22 +451,16 @@ button.secondary {
 }
 
 /* 手機版 */
-@media(max-width:420px) {
-  body {
-    padding: 12px;
-  }
-
-  .card {
-    padding: 22px 16px;
-  }
-
+@media (max-width: 420px) {
   .day {
-    min-height: 48px;
-    font-size: 12px;
+    min-height: 38px;
+    height: 38px;
+    font-size: 13px;
+    border-radius: 9px;
   }
 
-  .day .mark {
-    font-size: 9px;
+  .calendar {
+    gap: 5px;
   }
 }
 </style>
@@ -487,7 +481,7 @@ button.secondary {
   <section class="section">
     <div class="section-title">📅 先看看哪些日期比較方便(可以的時間直接點喔)</div>
     <div class="legend">
-      <!--<span class="tag off">可安排的日期</span>-->
+      <span class="tag off">請選有綠色框框的^^</span>
     </div>
     <div class="calendar">
       <div class="cal-head">
