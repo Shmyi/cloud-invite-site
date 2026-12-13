@@ -27,12 +27,13 @@ body {
   justify-content: center;
   align-items: center;
   background: linear-gradient(135deg, #d9f7e8, #dceefa);
-  font-family: "Microsoft JhengHei", sans-serif;
+  font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   color: var(--ink);
 }
 
 .card {
   width: min(100%, 560px);
+  min-width: 0;
   background: rgba(255,255,255,.97);
   padding: 28px 24px;
   border-radius: 24px;
@@ -63,6 +64,7 @@ p.subtitle {
 
 .section {
   margin: 20px 0;
+  min-width: 0;
 }
 
 .section-title {
@@ -118,6 +120,9 @@ p.subtitle {
 
 /* 月曆 */
 .calendar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 12px;
@@ -148,9 +153,11 @@ p.subtitle {
 .weekdays,
 .days {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 5px;
   text-align: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .weekdays div {
@@ -161,6 +168,8 @@ p.subtitle {
 
 /* 日期基本樣式 */
 .day {
+  width: 100%;
+  min-width: 0;
   min-height: 54px;
   border-radius: 10px;
   padding: 5px 1px;
@@ -172,6 +181,7 @@ p.subtitle {
   align-items: center;
   justify-content: center;
   font-size: 13px;
+  font-family: inherit;
 }
 
 .day .mark {
@@ -179,31 +189,35 @@ p.subtitle {
   margin-top: 3px;
 }
 
-/* 日班：淡藍色 */
+/* 日班 */
 .day.day-shift {
   background: #DCEBFA;
   color: #245FA8;
   border-color: #C5DCF5;
 }
 
-/* 夜班：淡紫色 */
+/* 夜班 */
 .day.night-shift {
   background: #EADFFA;
   color: #7043A6;
   border-color: #D9C8F0;
 }
 
-/* 常日班：淡橘色 */
+/* 常日班 */
 .day.regular-shift {
   background: #FCEBCF;
   color: #936018;
   border-color: #F2DDB5;
 }
 
-/* 可約日期：保留班別顏色，加上綠色外框 */
+/* 可約日期 */
 .day.available {
   cursor: pointer;
   border: 2px solid #39A96B;
+}
+
+.day.available:active {
+  transform: scale(.96);
 }
 
 /* 已選日期 */
@@ -237,6 +251,8 @@ p.subtitle {
 .form-group {
   margin: 16px 0;
   text-align: left;
+  width: 100%;
+  min-width: 0;
 }
 
 label {
@@ -246,19 +262,37 @@ label {
   margin-bottom: 7px;
 }
 
-select,
-input {
+/* 已選日期顯示框 */
+.selected-date {
+  display: block;
   width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7fbfa;
+  color: #078779;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+/* 下拉選單 */
+select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 12px;
   border: 1.5px solid #c9e1dc;
   border-radius: 11px;
   background: #f8fcfb;
   font-size: 15px;
   color: #334;
+  font-family: inherit;
 }
 
-select:focus,
-input:focus {
+select:focus {
   outline: 2px solid #9bd6cc;
 }
 
@@ -269,6 +303,7 @@ input:focus {
   font-size: 13px;
   line-height: 1.7;
   color: #3d5b54;
+  overflow-wrap: break-word;
 }
 
 /* 主要按鈕 */
@@ -287,6 +322,7 @@ button.secondary,
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  font-family: inherit;
 }
 
 button.primary {
@@ -316,6 +352,7 @@ button.secondary {
   line-height: 1.8;
   margin: 16px 0;
   font-size: 14px;
+  overflow-wrap: break-word;
 }
 
 .copy {
@@ -426,6 +463,7 @@ button.secondary {
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
+  font-family: inherit;
 }
 
 #confirmYes {
@@ -449,39 +487,26 @@ button.secondary {
     opacity: 1;
   }
 }
-/* 修正手機版日期與時間選擇框超出問題 */
-.form-group {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
 
-.form-group input,
-.form-group select {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-@media (max-width: 420px) {
-  .form-group input[type="date"],
-  .form-group select {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-}
 /* 手機版 */
-@media(max-width:420px) {
+@media (max-width: 420px) {
   body {
     padding: 12px;
+    align-items: flex-start;
   }
 
   .card {
     padding: 22px 16px;
+    width: 100%;
+  }
+
+  .calendar {
+    padding: 9px;
+  }
+
+  .weekdays,
+  .days {
+    gap: 4px;
   }
 
   .day {
@@ -491,55 +516,89 @@ button.secondary {
     border-radius: 9px;
   }
 
-  .calendar {
-    gap: 5px;
-  }
-
   .day .mark {
     font-size: 9px;
   }
+
+  .buttons {
+    gap: 8px;
+  }
+
+  button.primary,
+  button.secondary {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
 }
 </style>
-
 </head>
+
 <body>
+
 <main class="card" id="mainCard">
+
   <div class="hero">
-    <img
-    class="hero-image"
-    src="./image.png?v=2"
-    alt="微笑雲朵娃娃"
-    >
+    <img class="hero-image"
+         src="./image.png?v=2"
+         alt="微笑雲朵娃娃">
+
     <h1>最近有空一起出來晃晃嗎？</h1>
-    <p class="subtitle">挑個彼此方便的時間，一起吃飯、看電影，或隨意走走都可以！</p>
+
+    <p class="subtitle">
+      挑個彼此方便的時間，一起吃飯、看電影，或隨意走走都可以！
+    </p>
   </div>
 
   <section class="section">
-    <div class="section-title">📅 先看看哪些日期比較方便(可以的時間直接點喔)</div>
+
+    <div class="section-title">
+      📅 先看看哪些日期比較方便(可以的時間直接點喔)
+    </div>
+
     <div class="legend">
       <span class="tag off">請選有綠色框框的^^</span>
     </div>
+
     <div class="calendar">
+
       <div class="cal-head">
         <button type="button" id="prevMonth" aria-label="上個月">‹</button>
         <div class="month-label" id="monthLabel"></div>
         <button type="button" id="nextMonth" aria-label="下個月">›</button>
       </div>
-      <div class="weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+
+      <div class="weekdays">
+        <div>日</div><div>一</div><div>二</div>
+        <div>三</div><div>四</div><div>五</div><div>六</div>
+      </div>
+
       <div class="days" id="calendarDays"></div>
+
     </div>
-    <div class="note">有特別想選的日期可以直接說喔@.@</div>
+
+    <div class="note">
+      有特別想選的日期可以直接說喔@.@
+    </div>
+
   </section>
 
   <div class="form-group">
-    <label for="dateInput">1. 想約哪一天？</label>
-<input type="date" id="dateInput" min="2026-12-13" max="2027-01-31">
+    <label>1. 想約哪一天？</label>
+
+    <div class="selected-date" id="selectedDateText">
+      請從上方月曆選擇日期
+    </div>
   </div>
-  <div class="availability" id="availabilityInfo">請先從月曆選擇日期，看看有哪些適合的時段。</div>
+
+  <div class="availability" id="availabilityInfo">
+    請先從月曆選擇日期，看看有哪些適合的時段。
+  </div>
+
   <div class="form-group">
     <label for="timeSelect">2. 比較想約的時間</label>
     <select id="timeSelect"></select>
   </div>
+
   <div class="form-group">
     <label for="activitySelect">3. 想走什麼行程？</label>
     <select id="activitySelect">
@@ -551,18 +610,26 @@ button.secondary {
       <option>隨便逛逛、看心情決定 🚶</option>
     </select>
   </div>
+
   <div class="buttons">
     <button class="primary" id="yesBtn">走啊！沒問題 👌</button>
     <button class="secondary" id="noBtn">下次一定～</button>
   </div>
-  <p class="small" style="text-align:center;margin:14px 0 0">日期和時間都可以再討論，沒有壓力 😊</p>
+
+  <p class="small" style="text-align:center;margin:14px 0 0">
+    日期和時間都可以再討論，沒有壓力 😊
+  </p>
+
 </main>
+
 <div class="popup" id="popup">
   <img src="./Sadie.png" alt="哭哭雲朵">
   <p>咦～真的不考慮一下嗎？🥺</p>
 </div>
+
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-box">
+
     <img src="./happi.png" alt="開心雲朵">
 
     <h2>太好了！🥳</h2>
@@ -573,61 +640,92 @@ button.secondary {
       <button id="confirmYes">確定！出發 🎉</button>
       <button id="confirmCancel">再想一下</button>
     </div>
+
   </div>
 </div>
+
 <script>
 /*
   班表假設：
-  - 2026/12/14 為日班第一天，也是第一個 14 天週期的第 1 天。
-  - 日班 14 天 -> 夜班 14 天 -> 常日班 7 天，總週期 35 天後重複。
-  - 日班／夜班各自的 14 天模式：上2休3、上2休2、上3休2。
-  - 常日班 7 天：週一至週五 09:00–18:00，週末休息。
+  - 2026/12/14 為日班第一天。
+  - 日班 14 天 -> 夜班 14 天 -> 常日班 7 天。
+  - 日班／夜班模式：上2休3、上2休2、上3休2。
 */
+
 const START = new Date(2026, 11, 14);
-const CYCLE_DAYS = 14;
-const DAY_PATTERN = [true,true,false,false,false,true,true,false,false,true,true,true,false,false];
-const dateInput = document.getElementById('dateInput');
+
+const MIN_DATE = '2026-12-17';
+const MAX_DATE = '2027-01-31';
+
+const DAY_PATTERN = [
+  true,true,false,false,false,
+  true,true,false,false,true,
+  true,true,false,false
+];
+
 const timeSelect = document.getElementById('timeSelect');
 const info = document.getElementById('availabilityInfo');
 const activitySelect = document.getElementById('activitySelect');
 const calendarDays = document.getElementById('calendarDays');
 const monthLabel = document.getElementById('monthLabel');
+const selectedDateText = document.getElementById('selectedDateText');
+
 let viewMonth = new Date(2026, 11, 1);
 let selectedDate = null;
 
-function localDateString(d){
+function localDateString(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-function dateAtNoon(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
-function dayDiff(a,b){return Math.floor((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000)}
-function shiftFor(date){
-  const diff=dayDiff(date,START);
-  if(diff<0)return {type:'before',work:false,label:'尚未開始排班'};
-  const position=diff%35;
-  if(position<14){
-    const work=DAY_PATTERN[position];
+
+function dateAtNoon(s) {
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y,m-1,d,12);
+}
+
+function dayDiff(a,b) {
+  return Math.floor(
+    (Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()) -
+    Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())) / 86400000
+  );
+}
+
+function shiftFor(date) {
+  const diff = dayDiff(date,START);
+
+  if (diff < 0) {
+    return {type:'before',work:false,label:'尚未開始排班'};
+  }
+
+  const position = diff % 35;
+
+  if (position < 14) {
+    const work = DAY_PATTERN[position];
     return {type:'day',work,label:work?'工作日':'休假日'};
   }
-  if(position<28){
-    const work=DAY_PATTERN[position-14];
+
+  if (position < 28) {
+    const work = DAY_PATTERN[position-14];
     return {type:'night',work,label:work?'工作日':'休假日'};
   }
-  const weekday=date.getDay();
-  const work=weekday!==0&&weekday!==6;
+
+  const weekday = date.getDay();
+  const work = weekday !== 0 && weekday !== 6;
+
   return {type:'regular',work,label:work?'工作日':'休假日'};
 }
-function optionsFor(date){
+
+function optionsFor(date) {
   const s = shiftFor(date);
 
-  if(s.type === 'before') return [];
+  if (s.type === 'before') return [];
 
-  // 日班工作日：開放下班後晚餐
-  if(s.type === 'day' && s.work){
+  // 日班工作日：下班後晚餐
+  if (s.type === 'day' && s.work) {
     return ['晚上 19:00（日班下班後一起晚餐）🍽️'];
   }
 
-  // 休假日：開放三個時段
-  if(!s.work){
+  // 休假日：三個時段
+  if (!s.work) {
     return [
       '中午 12:00（午餐）🍝',
       '下午 14:30（咖啡／下午茶）☕',
@@ -636,23 +734,50 @@ function optionsFor(date){
   }
 
   // 常日班工作日：下班後晚餐
-  if(s.type === 'regular'){
+  if (s.type === 'regular') {
     return ['晚上 19:00（下班後一起晚餐+逛逛）🍽️'];
   }
 
   // 夜班工作日：不開放
   return [];
 }
-function isSelectable(date){return optionsFor(date).length>0 && localDateString(date)>=localDateString(new Date())}
-function renderCalendar(){
-  const y=viewMonth.getFullYear(),m=viewMonth.getMonth();
-  monthLabel.textContent=`${y} 年 ${m+1} 月`;
-  calendarDays.innerHTML='';
-  const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
-  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';calendarDays.appendChild(e)}
-  for(let n=1;n<=count;n++){
-    const d=new Date(y,m,n,12),s=shiftFor(d),cell=document.createElement('button');
-    cell.type='button';cell.className='day';cell.innerHTML=`<span>${n}</span>`;
+
+function isSelectable(date) {
+  const value = localDateString(date);
+
+  return (
+    value >= MIN_DATE &&
+    value <= MAX_DATE &&
+    value >= localDateString(new Date()) &&
+    optionsFor(date).length > 0
+  );
+}
+
+function renderCalendar() {
+  const y = viewMonth.getFullYear();
+  const m = viewMonth.getMonth();
+
+  monthLabel.textContent = `${y} 年 ${m+1} 月`;
+  calendarDays.innerHTML = '';
+
+  const first = new Date(y,m,1).getDay();
+  const count = new Date(y,m+1,0).getDate();
+
+  for (let i=0; i<first; i++) {
+    const e = document.createElement('div');
+    e.className = 'day empty';
+    calendarDays.appendChild(e);
+  }
+
+  for (let n=1; n<=count; n++) {
+    const d = new Date(y,m,n,12);
+    const s = shiftFor(d);
+    const cell = document.createElement('button');
+
+    cell.type = 'button';
+    cell.className = 'day';
+    cell.innerHTML = `<span>${n}</span>`;
+
     if (s.type === 'day') {
       cell.classList.add('day-shift');
     } else if (s.type === 'night') {
@@ -661,29 +786,48 @@ function renderCalendar(){
       cell.classList.add('regular-shift');
     }
 
-    // 可約日期另外標示綠色
-    if(isSelectable(d)){
+    if (isSelectable(d)) {
       cell.classList.add('available');
       cell.setAttribute('aria-label',`${localDateString(d)} 可安排`);
-      cell.addEventListener('click',()=>chooseDate(localDateString(d)));
-    }else{
-      cell.disabled=true;
+      cell.addEventListener('click', () => chooseDate(localDateString(d)));
+    } else {
+      cell.disabled = true;
       cell.setAttribute('aria-label',`${localDateString(d)}`);
     }
-    if(selectedDate===localDateString(d))cell.classList.add('selected');
-    if(localDateString(d)<localDateString(new Date()))cell.classList.add('past');
+
+    if (selectedDate === localDateString(d)) {
+      cell.classList.add('selected');
+    }
+
+    if (localDateString(d) < localDateString(new Date())) {
+      cell.classList.add('past');
+    }
+
     calendarDays.appendChild(cell);
   }
+
+  // 控制月份切換範圍
+  document.getElementById('prevMonth').disabled =
+    y === 2026 && m === 11;
+
+  document.getElementById('nextMonth').disabled =
+    y === 2027 && m === 0;
 }
-function chooseDate(value){
+
+function chooseDate(value) {
   selectedDate = value;
-  dateInput.value = value;
 
   const d = dateAtNoon(value);
   const s = shiftFor(d);
   const opts = optionsFor(d);
 
+  // 更新已選日期文字
+  selectedDateText.textContent =
+    `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（${['日','一','二','三','四','五','六'][d.getDay()]}）`;
+
+  // 更新時段
   timeSelect.innerHTML = '';
+
   opts.forEach(v => {
     const o = document.createElement('option');
     o.value = v;
@@ -694,7 +838,7 @@ function chooseDate(value){
   // 判斷是否為週末
   const isWeekend = d.getDay() === 0 || d.getDay() === 6;
 
-  // 平日隱藏下午茶，週末則保留
+  // 平日隱藏下午茶，週末保留
   const afternoonTeaOption = [...activitySelect.options].find(
     option => option.textContent.includes('下午茶')
   );
@@ -704,28 +848,37 @@ function chooseDate(value){
     afternoonTeaOption.hidden = !isWeekend;
   }
 
-  // 如果目前選到的行程在平日不能使用，自動切換第一個選項
+  // 如果目前選到下午茶但改成平日，自動切換第一個選項
   if (!isWeekend && activitySelect.value.includes('下午茶')) {
     activitySelect.selectedIndex = 0;
   }
 
   info.textContent = opts.length
     ? `這個日期可以安排見面，以下時段都可以再討論：${opts.join('、')}`
-    : `這天目前不開放選擇。`;
+    : '這天目前不開放選擇。';
 
   renderCalendar();
 }
-dateInput.addEventListener('change',()=>{
-  if(!dateInput.value)return;
-  const d=dateAtNoon(dateInput.value);
-  if(!isSelectable(d)){alert('這天目前不是開放約會的日期，請從月曆挑選綠色日期喔！');dateInput.value=selectedDate||'';return}
-  chooseDate(dateInput.value);
-});
-document.getElementById('prevMonth').addEventListener('click',()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()-1,1);renderCalendar()});
-document.getElementById('nextMonth').addEventListener('click',()=>{
-  const maxMonth = new Date(2027, 0, 1);
 
-  if (viewMonth >= maxMonth) return;
+// 月曆切換
+document.getElementById('prevMonth').addEventListener('click', () => {
+  if (viewMonth.getFullYear() === 2026 && viewMonth.getMonth() === 11) {
+    return;
+  }
+
+  viewMonth = new Date(
+    viewMonth.getFullYear(),
+    viewMonth.getMonth()-1,
+    1
+  );
+
+  renderCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click', () => {
+  if (viewMonth.getFullYear() === 2027 && viewMonth.getMonth() === 0) {
+    return;
+  }
 
   viewMonth = new Date(
     viewMonth.getFullYear(),
@@ -735,8 +888,10 @@ document.getElementById('nextMonth').addEventListener('click',()=>{
 
   renderCalendar();
 });
-document.getElementById('yesBtn').addEventListener('click',()=>{
-  if(!selectedDate){
+
+// 主要邀約按鈕
+document.getElementById('yesBtn').addEventListener('click', () => {
+  if (!selectedDate) {
     alert('先從月曆挑個方便的日期吧！');
     return;
   }
@@ -744,36 +899,60 @@ document.getElementById('yesBtn').addEventListener('click',()=>{
   document.getElementById('confirmOverlay').classList.add('show');
 });
 
-document.getElementById('confirmCancel').addEventListener('click',()=>{
+// 取消確認
+document.getElementById('confirmCancel').addEventListener('click', () => {
   document.getElementById('confirmOverlay').classList.remove('show');
 });
 
-document.getElementById('confirmYes').addEventListener('click',()=>{
+// 確認邀約
+document.getElementById('confirmYes').addEventListener('click', () => {
   document.getElementById('confirmOverlay').classList.remove('show');
 
+  const summary =
+`🎟️ 出門行程提案！
+📅 日期：${selectedDate}
+⏰ 時段：${timeSelect.value}
+✨ 行程：${activitySelect.value}
 
-  const summary=`🎟️ 出門行程提案！\n📅 日期：${selectedDate}\n⏰ 時段：${timeSelect.value}\n✨ 行程：${document.getElementById('activitySelect').value}\n\n如果妳也方便的話，我們再一起確認細節 😊`;
-  const card=document.getElementById('mainCard');
-  card.innerHTML=` 
-  <div class="hero">
-    <img
-      src="./happy.png"
-      alt="拍照喜寶"
-      style="width:180px;height:150px;object-fit:contain;margin:0 auto 10px;display:block;"
-    >
-    <h1>有個約會提案！</h1>
-    <p class="subtitle">把這份小提案傳給對方，再一起確認細節吧。</p>
-  </div>
-<div class="result">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>')}</div>
-  <button class="copy" id="copyBtn">📋 複製邀約內容</button>
-  <p class="small" style="text-align:center">時間都可以再討論，不用有壓力。</p>`;
-  document.getElementById('copyBtn').addEventListener('click',async function(){
-    try{await navigator.clipboard.writeText(summary);this.textContent='✅ 已複製！';}
-    catch(e){alert('無法自動複製，請手動複製邀約內容。')}
+如果妳也方便的話，我們再一起確認細節 😊`;
+
+  const card = document.getElementById('mainCard');
+
+  card.innerHTML = `
+    <div class="hero">
+      <img
+        src="./happy.png"
+        alt="拍照喜寶"
+        style="width:180px;height:150px;object-fit:contain;margin:0 auto 10px;display:block;"
+      >
+      <h1>有個約會提案！</h1>
+      <p class="subtitle">把這份小提案傳給對方，再一起確認細節吧。</p>
+    </div>
+
+    <div class="result">
+      ${summary.replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('\n','<br>')}
+    </div>
+
+    <button class="copy" id="copyBtn">📋 複製邀約內容</button>
+    <p class="small" style="text-align:center">
+      時間都可以再討論，不用有壓力。
+    </p>
+  `;
+
+  document.getElementById('copyBtn').addEventListener('click', async function() {
+    try {
+      await navigator.clipboard.writeText(summary);
+      this.textContent = '✅ 已複製！';
+    } catch(e) {
+      alert('無法自動複製，請手動複製邀約內容。');
+    }
   });
 });
 
-// 「下次一定」按鈕：點擊時躲避，電腦與手機皆適用
+// 下次一定按鈕
 const noBtn = document.getElementById('noBtn');
 
 const dodgeMessages = [
@@ -788,22 +967,21 @@ function moveNoButton() {
   const width = noBtn.offsetWidth;
   const height = noBtn.offsetHeight;
 
-  const maxX = Math.max(margin, window.innerWidth - width - margin);
-  const maxY = Math.max(margin, window.innerHeight - height - margin);
+  const maxX = Math.max(margin, window.innerWidth-width-margin);
+  const maxY = Math.max(margin, window.innerHeight-height-margin);
 
   let x = margin;
   let y = margin;
 
-  // 隨機尋找新位置，盡量不要留在原本位置附近
   const oldRect = noBtn.getBoundingClientRect();
 
-  for (let i = 0; i < 50; i++) {
-    x = margin + Math.random() * Math.max(0, maxX - margin);
-    y = margin + Math.random() * Math.max(0, maxY - margin);
+  for (let i=0; i<50; i++) {
+    x = margin + Math.random()*Math.max(0,maxX-margin);
+    y = margin + Math.random()*Math.max(0,maxY-margin);
 
     const distance = Math.hypot(
-      x - oldRect.left,
-      y - oldRect.top
+      x-oldRect.left,
+      y-oldRect.top
     );
 
     if (distance > 120) break;
@@ -814,13 +992,11 @@ function moveNoButton() {
   noBtn.style.top = `${y}px`;
   noBtn.style.margin = '0';
 
-  // 每次躲避都更換按鈕文字
-  const randomIndex = Math.floor(Math.random() * dodgeMessages.length);
+  const randomIndex = Math.floor(Math.random()*dodgeMessages.length);
   noBtn.textContent = dodgeMessages[randomIndex];
 }
 
-// click 同時支援滑鼠點擊與手機觸控
-noBtn.addEventListener('click', (event) => {
+noBtn.addEventListener('click', event => {
   event.preventDefault();
 
   moveNoButton();
@@ -837,19 +1013,22 @@ noBtn.addEventListener('click', (event) => {
 window.addEventListener('resize', () => {
   if (noBtn.style.position === 'fixed') {
     const margin = 12;
-    const maxX = Math.max(margin, window.innerWidth - noBtn.offsetWidth - margin);
-    const maxY = Math.max(margin, window.innerHeight - noBtn.offsetHeight - margin);
+
+    const maxX = Math.max(margin,window.innerWidth-noBtn.offsetWidth-margin);
+    const maxY = Math.max(margin,window.innerHeight-noBtn.offsetHeight-margin);
 
     const currentX = parseFloat(noBtn.style.left) || margin;
     const currentY = parseFloat(noBtn.style.top) || margin;
 
-    noBtn.style.left = `${Math.min(currentX, maxX)}px`;
-    noBtn.style.top = `${Math.min(currentY, maxY)}px`;
+    noBtn.style.left = `${Math.min(currentX,maxX)}px`;
+    noBtn.style.top = `${Math.min(currentY,maxY)}px`;
   }
 });
 
-dateInput.min=localDateString(new Date());
+// 初始化月曆
 renderCalendar();
+
 </script>
+
 </body>
 </html>
