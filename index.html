@@ -449,7 +449,31 @@ button.secondary {
     opacity: 1;
   }
 }
+/* 修正手機版日期與時間選擇框超出問題 */
+.form-group {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
 
+.form-group input,
+.form-group select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 420px) {
+  .form-group input[type="date"],
+  .form-group select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
 /* 手機版 */
 @media(max-width:420px) {
   body {
