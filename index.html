@@ -36,6 +36,38 @@ button.primary{background:var(--teal);color:white;flex:1;box-shadow:0 4px 12px #
 .result{background:#eaf7f2;border:1px dashed #64b9a8;border-radius:14px;padding:15px;line-height:1.8;margin:16px 0;font-size:14px}
 .copy{width:100%;background:#167cb1;color:white}
 .small{font-size:12px;color:#7b888b;line-height:1.6}
+.popup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(.5);
+  z-index: 2000;
+  background: white;
+  padding: 20px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #0002;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s ease;
+}
+
+.popup.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.popup img {
+  width: 150px;
+  height: 130px;
+  object-fit: contain;
+}
+
+.popup p {
+  margin: 8px 0 0;
+  color: #078779;
+  font-weight: bold;
+}
 @media(max-width:420px){body{padding:12px}.card{padding:22px 16px}.day{min-height:48px;font-size:12px}.day .mark{font-size:9px}}
 </style>
 </head>
@@ -94,7 +126,10 @@ button.primary{background:var(--teal);color:white;flex:1;box-shadow:0 4px 12px #
   </div>
   <p class="small" style="text-align:center;margin:14px 0 0">日期和時間都可以再討論，沒有壓力 😊</p>
 </main>
-
+<div class="popup" id="popup">
+  <img src="./Sadie.png" alt="生氣雲朵">
+  <p>咦～真的不考慮一下嗎？🥺</p>
+</div>
 <script>
 /*
   班表假設：
@@ -218,7 +253,19 @@ document.getElementById('yesBtn').addEventListener('click',()=>{
   if(!selectedDate){alert('先從月曆挑個方便的日期吧！');return}
   const summary=`🎟️ 出門行程提案！\n📅 日期：${selectedDate}\n⏰ 時段：${timeSelect.value}\n✨ 行程：${document.getElementById('activitySelect').value}\n\n如果妳也方便的話，我們再一起確認細節 😊`;
   const card=document.getElementById('mainCard');
-  card.innerHTML=`<div class="hero"><div class="emoji">🙌🎉🍿</div><h1>有個約會提案！</h1><p class="subtitle">把這份小提案傳給對方，再一起確認細節吧。</p></div><div class="result">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\\n','<br>')}</div><button class="copy" id="copyBtn">📋 複製邀約內容</button><p class="small" style="text-align:center">時間都可以再討論，不用有壓力。</p>`;
+  card.innerHTML=` 
+  <div class="hero">
+    <img
+      src="./happy.png"
+      alt="拍照喜寶"
+      style="width:180px;height:150px;object-fit:contain;margin:0 auto 10px;display:block;"
+    >
+    <h1>有個約會提案！</h1>
+    <p class="subtitle">把這份小提案傳給對方，再一起確認細節吧。</p>
+  </div>
+  <div class="result">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\\n','<br>')}</div>
+  <button class="copy" id="copyBtn">📋 複製邀約內容</button>
+  <p class="small" style="text-align:center">時間都可以再討論，不用有壓力。</p>`;
   document.getElementById('copyBtn').addEventListener('click',async function(){
     try{await navigator.clipboard.writeText(summary);this.textContent='✅ 已複製！';}
     catch(e){alert('無法自動複製，請手動複製邀約內容。')}
@@ -274,7 +321,15 @@ function moveNoButton() {
 // click 同時支援滑鼠點擊與手機觸控
 noBtn.addEventListener('click', (event) => {
   event.preventDefault();
+
   moveNoButton();
+
+  const popup = document.getElementById('popup');
+  popup.classList.add('show');
+
+  setTimeout(() => {
+    popup.classList.remove('show');
+  }, 1800);
 });
 
 // 視窗大小改變時，避免按鈕跑出畫面
