@@ -5,37 +5,332 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>週末出門晃晃邀請函 🎟️</title>
+
 <style>
-:root{--teal:#078779;--ink:#263238;--muted:#687579;--line:#dce9e7;--bg:#f3faf8}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:22px;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#d9f7e8,#dceefa);font-family:"Microsoft JhengHei",sans-serif;color:var(--ink)}
-.card{width:min(100%,560px);background:rgba(255,255,255,.97);padding:28px 24px;border-radius:24px;box-shadow:0 12px 36px rgba(0,110,100,.14)}
-.hero{text-align:center}.emoji{font-size:48px;margin-bottom:4px}h1{font-size:23px;color:#08786e;margin:8px 0}p.subtitle{color:var(--muted);font-size:14px;line-height:1.7;margin:8px 0 22px}
-.section{margin:20px 0}.section-title{font-weight:700;font-size:15px;margin-bottom:10px}
-.hero-image{
-  width:150px;
-  height:115px;
-  object-fit:contain;
-  display:block;
-  margin:0 auto 10px;
-  border-radius:18px;
+:root {
+  --teal: #078779;
+  --ink: #263238;
+  --muted: #687579;
+  --line: #dce9e7;
+  --bg: #f3faf8;
 }
-.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.tag{font-size:12px;padding:5px 9px;border-radius:20px;background:#f0f3f3;color:#536166}.tag.off{background:#e2f5e9;color:#177343}.tag.day{background:#e4f0ff;color:#245fa8}.tag.night{background:#f0e8ff;color:#7043a6}.tag.reg{background:#fff0dc;color:#936018}
-.calendar{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fcfefe}
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cal-head button{border:0;background:#edf6f4;border-radius:9px;padding:7px 11px;font-size:17px;cursor:pointer;color:#246c64}.month-label{font-weight:700}
-.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.weekdays div{font-size:12px;color:#829092;padding:6px 0}.day{min-height:54px;border-radius:10px;padding:5px 1px;border:1px solid transparent;background:#f1f4f4;color:#a0a9aa;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px}
-.day .mark{font-size:10px;margin-top:3px}.day.available{background:#e2f5e9;color:#176b3c;border-color:#bce4c9;cursor:pointer}.day.selected{outline:2px solid #078779;outline-offset:1px;font-weight:700}.day.past{opacity:.42}.day.empty{background:transparent;border-color:transparent}
-.note{font-size:12px;line-height:1.6;color:#758184;margin-top:10px}
-.form-group{margin:16px 0;text-align:left}label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
-select,input{width:100%;padding:12px;border:1.5px solid #c9e1dc;border-radius:11px;background:#f8fcfb;font-size:15px;color:#334}
-select:focus,input:focus{outline:2px solid #9bd6cc}
-.availability{border-radius:12px;padding:12px;background:#f0f8f5;font-size:13px;line-height:1.7;color:#3d5b54}
-.buttons{display:flex;gap:10px;margin-top:22px}button.primary,button.secondary,.copy{border:0;border-radius:999px;padding:13px 18px;font-size:14px;font-weight:700;cursor:pointer}
-button.primary{background:var(--teal);color:white;flex:1;box-shadow:0 4px 12px #07877935}button.secondary{background:#edf0f0;color:#687579}
-#noBtn{white-space:nowrap;z-index:1000;touch-action:manipulation}
-.result{background:#eaf7f2;border:1px dashed #64b9a8;border-radius:14px;padding:15px;line-height:1.8;margin:16px 0;font-size:14px}
-.copy{width:100%;background:#167cb1;color:white}
-.small{font-size:12px;color:#7b888b;line-height:1.6}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #d9f7e8, #dceefa);
+  font-family: "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+}
+
+.card {
+  width: min(100%, 560px);
+  background: rgba(255,255,255,.97);
+  padding: 28px 24px;
+  border-radius: 24px;
+  box-shadow: 0 12px 36px rgba(0,110,100,.14);
+}
+
+.hero {
+  text-align: center;
+}
+
+.emoji {
+  font-size: 48px;
+  margin-bottom: 4px;
+}
+
+h1 {
+  font-size: 23px;
+  color: #08786e;
+  margin: 8px 0;
+}
+
+p.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0 22px;
+}
+
+.section {
+  margin: 20px 0;
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.hero-image {
+  width: 150px;
+  height: 115px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+  border-radius: 18px;
+}
+
+/* 班別圖例 */
+.legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f0f3f3;
+  color: #536166;
+}
+
+.tag.off {
+  background: #e2f5e9;
+  color: #177343;
+}
+
+.tag.day {
+  background: #e4f0ff;
+  color: #245fa8;
+}
+
+.tag.night {
+  background: #f0e8ff;
+  color: #7043a6;
+}
+
+.tag.reg {
+  background: #fff0dc;
+  color: #936018;
+}
+
+/* 月曆 */
+.calendar {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  background: #fcfefe;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cal-head button {
+  border: 0;
+  background: #edf6f4;
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 17px;
+  cursor: pointer;
+  color: #246c64;
+}
+
+.month-label {
+  font-weight: 700;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.weekdays div {
+  font-size: 12px;
+  color: #829092;
+  padding: 6px 0;
+}
+
+/* 日期基本樣式 */
+.day {
+  min-height: 54px;
+  border-radius: 10px;
+  padding: 5px 1px;
+  border: 1px solid transparent;
+  background: #f1f4f4;
+  color: #a0a9aa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.day .mark {
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* 日班：淡藍色 */
+.day.day-shift {
+  background: #DCEBFA;
+  color: #245FA8;
+  border-color: #C5DCF5;
+}
+
+/* 夜班：淡紫色 */
+.day.night-shift {
+  background: #EADFFA;
+  color: #7043A6;
+  border-color: #D9C8F0;
+}
+
+/* 常日班：淡橘色 */
+.day.regular-shift {
+  background: #FCEBCF;
+  color: #936018;
+  border-color: #F2DDB5;
+}
+
+/* 可約日期：保留班別顏色，加上綠色外框 */
+.day.available {
+  cursor: pointer;
+  border: 2px solid #39A96B;
+}
+
+/* 已選日期 */
+.day.selected {
+  outline: 2px solid #078779;
+  outline-offset: 2px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px white;
+}
+
+/* 過去日期 */
+.day.past {
+  opacity: .42;
+}
+
+/* 空白日期 */
+.day.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* 說明文字 */
+.note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #758184;
+  margin-top: 10px;
+}
+
+/* 表單 */
+.form-group {
+  margin: 16px 0;
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #c9e1dc;
+  border-radius: 11px;
+  background: #f8fcfb;
+  font-size: 15px;
+  color: #334;
+}
+
+select:focus,
+input:focus {
+  outline: 2px solid #9bd6cc;
+}
+
+.availability {
+  border-radius: 12px;
+  padding: 12px;
+  background: #f0f8f5;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #3d5b54;
+}
+
+/* 主要按鈕 */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button.primary,
+button.secondary,
+.copy {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--teal);
+  color: white;
+  flex: 1;
+  box-shadow: 0 4px 12px #07877935;
+}
+
+button.secondary {
+  background: #edf0f0;
+  color: #687579;
+}
+
+#noBtn {
+  white-space: nowrap;
+  z-index: 1000;
+  touch-action: manipulation;
+}
+
+/* 最終邀約結果 */
+.result {
+  background: #eaf7f2;
+  border: 1px dashed #64b9a8;
+  border-radius: 14px;
+  padding: 15px;
+  line-height: 1.8;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.copy {
+  width: 100%;
+  background: #167cb1;
+  color: white;
+}
+
+.small {
+  font-size: 12px;
+  color: #7b888b;
+  line-height: 1.6;
+}
+
+/* 下次一定 Popup */
 .popup {
   position: fixed;
   left: 50%;
@@ -68,8 +363,114 @@ button.primary{background:var(--teal);color:white;flex:1;box-shadow:0 4px 12px #
   color: #078779;
   font-weight: bold;
 }
-@media(max-width:420px){body{padding:12px}.card{padding:22px 16px}.day{min-height:48px;font-size:12px}.day .mark{font-size:9px}}
+
+/* 二次確認視窗 */
+.confirm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 50, 50, 0.48);
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.confirm-overlay.show {
+  display: flex;
+}
+
+.confirm-box {
+  width: 100%;
+  max-width: 350px;
+  background: white;
+  border-radius: 24px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 12px 40px #0002;
+  animation: popIn .3s ease;
+}
+
+.confirm-box img {
+  width: 180px;
+  height: 145px;
+  object-fit: contain;
+}
+
+.confirm-box h2 {
+  color: #078779;
+  margin: 8px 0;
+}
+
+.confirm-box p {
+  color: #334;
+  margin: 8px 0;
+}
+
+.confirm-subtitle {
+  font-size: 13px;
+  color: #879395 !important;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.confirm-buttons button {
+  flex: 1;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 8px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#confirmYes {
+  background: #078779;
+  color: white;
+}
+
+#confirmCancel {
+  background: #edf1f0;
+  color: #687579;
+}
+
+/* 動畫 */
+@keyframes popIn {
+  from {
+    transform: scale(.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 手機版 */
+@media(max-width:420px) {
+  body {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 22px 16px;
+  }
+
+  .day {
+    min-height: 48px;
+    font-size: 12px;
+  }
+
+  .day .mark {
+    font-size: 9px;
+  }
+}
 </style>
+
 </head>
 <body>
 <main class="card" id="mainCard">
@@ -102,7 +503,7 @@ button.primary{background:var(--teal);color:white;flex:1;box-shadow:0 4px 12px #
 
   <div class="form-group">
     <label for="dateInput">1. 想約哪一天？</label>
-    <input type="date" id="dateInput" min="2026-12-13">
+<input type="date" id="dateInput" min="2026-12-13" max="2027-01-31">
   </div>
   <div class="availability" id="availabilityInfo">請先從月曆選擇日期，看看有哪些適合的時段。</div>
   <div class="form-group">
@@ -127,8 +528,22 @@ button.primary{background:var(--teal);color:white;flex:1;box-shadow:0 4px 12px #
   <p class="small" style="text-align:center;margin:14px 0 0">日期和時間都可以再討論，沒有壓力 😊</p>
 </main>
 <div class="popup" id="popup">
-  <img src="./Sadie.png" alt="生氣雲朵">
+  <img src="./Sadie.png" alt="哭哭雲朵">
   <p>咦～真的不考慮一下嗎？🥺</p>
+</div>
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <img src="./happi.png" alt="開心雲朵">
+
+    <h2>太好了！🥳</h2>
+    <p>確定要一起出門嗎？</p>
+    <p class="confirm-subtitle">期待一起安排一個愉快的行程！</p>
+
+    <div class="confirm-buttons">
+      <button id="confirmYes">確定！出發 🎉</button>
+      <button id="confirmCancel">再想一下</button>
+    </div>
+  </div>
 </div>
 <script>
 /*
@@ -172,10 +587,30 @@ function shiftFor(date){
   return {type:'regular',work,label:work?'工作日':'休假日'};
 }
 function optionsFor(date){
-  const s=shiftFor(date);
-  if(s.type==='before')return [];
-  if(!s.work)return ['中午 12:00（午餐）🍝','下午 14:30（咖啡／下午茶）☕','晚上 18:30（晚餐）🍽️'];
-  if(s.type==='regular')return ['晚上 19:00（下班後一起晚餐+逛逛）🍽️'];
+  const s = shiftFor(date);
+
+  if(s.type === 'before') return [];
+
+  // 日班工作日：開放下班後晚餐
+  if(s.type === 'day' && s.work){
+    return ['晚上 19:00（日班下班後一起晚餐）🍽️'];
+  }
+
+  // 休假日：開放三個時段
+  if(!s.work){
+    return [
+      '中午 12:00（午餐）🍝',
+      '下午 14:30（咖啡／下午茶）☕',
+      '晚上 18:30（晚餐）🍽️'
+    ];
+  }
+
+  // 常日班工作日：下班後晚餐
+  if(s.type === 'regular'){
+    return ['晚上 19:00（下班後一起晚餐+逛逛）🍽️'];
+  }
+
+  // 夜班工作日：不開放
   return [];
 }
 function isSelectable(date){return optionsFor(date).length>0 && localDateString(date)>=localDateString(new Date())}
@@ -188,6 +623,15 @@ function renderCalendar(){
   for(let n=1;n<=count;n++){
     const d=new Date(y,m,n,12),s=shiftFor(d),cell=document.createElement('button');
     cell.type='button';cell.className='day';cell.innerHTML=`<span>${n}</span>`;
+    if (s.type === 'day') {
+      cell.classList.add('day-shift');
+    } else if (s.type === 'night') {
+      cell.classList.add('night-shift');
+    } else if (s.type === 'regular') {
+      cell.classList.add('regular-shift');
+    }
+
+    // 可約日期另外標示綠色
     if(isSelectable(d)){
       cell.classList.add('available');
       cell.setAttribute('aria-label',`${localDateString(d)} 可安排`);
@@ -248,9 +692,36 @@ dateInput.addEventListener('change',()=>{
   chooseDate(dateInput.value);
 });
 document.getElementById('prevMonth').addEventListener('click',()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()-1,1);renderCalendar()});
-document.getElementById('nextMonth').addEventListener('click',()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+1,1);renderCalendar()});
+document.getElementById('nextMonth').addEventListener('click',()=>{
+  const maxMonth = new Date(2027, 0, 1);
+
+  if (viewMonth >= maxMonth) return;
+
+  viewMonth = new Date(
+    viewMonth.getFullYear(),
+    viewMonth.getMonth()+1,
+    1
+  );
+
+  renderCalendar();
+});
 document.getElementById('yesBtn').addEventListener('click',()=>{
-  if(!selectedDate){alert('先從月曆挑個方便的日期吧！');return}
+  if(!selectedDate){
+    alert('先從月曆挑個方便的日期吧！');
+    return;
+  }
+
+  document.getElementById('confirmOverlay').classList.add('show');
+});
+
+document.getElementById('confirmCancel').addEventListener('click',()=>{
+  document.getElementById('confirmOverlay').classList.remove('show');
+});
+
+document.getElementById('confirmYes').addEventListener('click',()=>{
+  document.getElementById('confirmOverlay').classList.remove('show');
+
+
   const summary=`🎟️ 出門行程提案！\n📅 日期：${selectedDate}\n⏰ 時段：${timeSelect.value}\n✨ 行程：${document.getElementById('activitySelect').value}\n\n如果妳也方便的話，我們再一起確認細節 😊`;
   const card=document.getElementById('mainCard');
   card.innerHTML=` 
@@ -263,7 +734,7 @@ document.getElementById('yesBtn').addEventListener('click',()=>{
     <h1>有個約會提案！</h1>
     <p class="subtitle">把這份小提案傳給對方，再一起確認細節吧。</p>
   </div>
-  <div class="result">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\\n','<br>')}</div>
+<div class="result">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>')}</div>
   <button class="copy" id="copyBtn">📋 複製邀約內容</button>
   <p class="small" style="text-align:center">時間都可以再討論，不用有壓力。</p>`;
   document.getElementById('copyBtn').addEventListener('click',async function(){
